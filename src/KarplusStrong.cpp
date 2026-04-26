@@ -1,5 +1,5 @@
 //
-// Created by Daniël Kamp on 30/05/2021.
+// Created by Rosalyn Kamp on 30/05/2021.
 //
 
 #include "Header/KarplusStrong.h"

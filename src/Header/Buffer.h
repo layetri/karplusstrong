@@ -1,5 +1,5 @@
 //
-// Created by Daniël Kamp on 17/02/2021.
+// Created by Rosalyn Kamp on 17/02/2021.
 //
 
 #ifndef SNOWSTORM_BUFFER_H

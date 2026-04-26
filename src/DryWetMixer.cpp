@@ -1,5 +1,5 @@
 //
-// Created by Daniël Kamp on 04/03/2021.
+// Created by Rosalyn Kamp on 04/03/2021.
 //
 
 #include "Header/DryWetMixer.h"

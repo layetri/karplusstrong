@@ -24,3 +24,7 @@ Added MIDI support (x86) and split the exciters off into a separate struct to cl
 - Adding more IO: Audio Input that can be used as both a trigger and an exciter, a pluck trigger in, and more.
 - Using a different DAC because MCP4922 isn't _really_ intended for audio (it's performing fine, but still).
 - Designing a nice face plate and user interface.
+
+
+## 2026 update
+Oh no she's doing synthesis side projects again... So I started rewriting this thing in Rust, potentially porting it over to MiFX for Mikoto Studio purposes (oops) in the future. I realized I really like the mellow sound of Tensions so I may try to further enhance it with some.. uh.. tape stuff..? We'll see.

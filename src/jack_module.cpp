@@ -2,7 +2,7 @@
 #
 # 2017 Marc Groenewegen
 # altered by Ciska Vriezenga to serve as a simple example
-# altered by Daniël Kamp to contain compilation target flags
+# altered by Rosalyn Kamp to contain compilation target flags
 #
 */
 

@@ -1,5 +1,5 @@
 //
-// Created by Daniël Kamp on 02/06/2021.
+// Created by Rosalyn Kamp on 02/06/2021.
 //
 
 #ifndef KARPLUSSTRONG_PRESET_H

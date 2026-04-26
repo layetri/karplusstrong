@@ -1,5 +1,5 @@
 //
-// Created by Daniël Kamp on 08/06/2021.
+// Created by Rosalyn Kamp on 08/06/2021.
 //
 
 #ifndef KARPLUSSTRONG_EXCITER_H

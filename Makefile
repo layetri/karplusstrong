@@ -1,4 +1,4 @@
-# ✨ Daniël Kamp's supersonic Makefile, oh yeah ✨
+# ✨ Rosalyn Kamp's supersonic Makefile, oh yeah ✨
 
 CC=g++
 CFLAGS = -I/usr/local/include -Wall -fexceptions -std=c++14 -framework CoreMIDI -framework CoreAudio -framework CoreFoundation
