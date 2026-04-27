@@ -4,3 +4,5 @@ CMakeListsPrivate.txt
 /cmake-build-teensy40/
 /obj/
 /synth
+
+/rust/target

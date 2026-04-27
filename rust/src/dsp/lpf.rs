@@ -1,15 +1,18 @@
 use crate::io::buffer::Buffer;
 
 pub struct LowPassFilter {
-    b0: f64,
-    b1: f64,
-    b2: f64,
-    a1: f64,
-    a2: f64,
+    b0: f32,
+    b1: f32,
+    b2: f32,
+    a1: f32,
+    a2: f32,
+
+    in_mem: [i16; 2],
+    out_mem: [i16; 2],
 
     frequency: f32,
     sample_rate: f32,
-    ff: f64,
+    ff: f32,
 
     sample: f32,
     index: usize,
@@ -25,6 +28,10 @@ impl LowPassFilter {
             b2: 0.0,
             a1: 0.0,
             a2: 0.0,
+
+            in_mem: [0, 0],
+            out_mem: [0, 0],
+
             frequency: 0.0,
             sample_rate,
             ff: 0.0,
@@ -41,26 +48,25 @@ impl LowPassFilter {
         self.index = (self.index + 1) % self.buffer_size;
     }
 
-    pub fn process(&mut self, input: &Buffer, output: &mut Buffer) -> i16 {
-        let smp = self.calculate_sample(input, output);
-        self.sample = smp as f32;
-        output.write(smp);
-        smp
-    }
+    pub fn process(&mut self, sample: i16) -> i16 {
+        let result = self.b0 * sample as f32
+            + self.b1 * self.in_mem[0] as f32
+            + self.b2 * self.in_mem[0] as f32
+            + self.a1 * self.out_mem[0] as f32
+            + self.a2 * self.out_mem[1] as f32;
 
-    fn calculate_sample(&self, input: &Buffer, output: &Buffer) -> i16 {
-        let i = self.index as isize;
-        let result = self.b0 * input.get_sample(i) as f64
-            + self.b1 * input.get_sample(i - 1) as f64
-            + self.b2 * input.get_sample(i - 1) as f64
-            + self.a1 * output.get_sample(i - 1) as f64
-            + self.a2 * output.get_sample(i - 2) as f64;
+        self.in_mem[1] = self.in_mem[0];
+        self.in_mem[0] = sample;
+
+        self.out_mem[1] = self.out_mem[0];
+        self.out_mem[0] = result as i16;
+
         result as i16
     }
 
     pub fn set_frequency(&mut self, frequency: f32) {
         if frequency != self.frequency {
-            self.ff = (frequency / self.sample_rate) as f64;
+            self.ff = frequency / self.sample_rate;
             self.frequency = frequency;
             self.frequency_handler();
         }
@@ -79,9 +85,9 @@ impl LowPassFilter {
     }
 
     fn frequency_handler(&mut self) {
-        let ita = 1.0 / (std::f64::consts::PI * self.ff).tan();
-        let q = 2.0_f64.sqrt();
-        self.b0 = 1.0 / (1.0 + q * ita + ita * ita);
+        let ita = 1.0 / (std::f32::consts::PI * self.ff).tan();
+        let q = 2.0_f32.sqrt();
+        self.b0 = 1.0f32 / (1.0 + q * ita + ita * ita);
         self.b1 = 2.0 * self.b0;
         self.b2 = self.b0;
         self.a1 = 2.0 * (ita * ita - 1.0) * self.b0;

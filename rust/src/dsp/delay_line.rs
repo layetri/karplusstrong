@@ -28,18 +28,19 @@ impl DelayLine {
         }
     }
 
-    pub fn process(&mut self, x: &Buffer) -> i16 {
+    pub fn process(&mut self, x: i16) -> i16 {
         let pos = self.position as isize;
         let dt = self.delay_time as isize;
 
-        let new_y = x.get_sample(pos - dt) as f32
+        let new_y = x as f32
             + ((self.z.get_sample(pos - dt - 1) as f32
                 + self.z.get_sample(pos - dt) as f32)
                 * 0.5
                 * self.feedback);
-        self.y.write(new_y as i16);
+        let new_y = new_y as i16;
+        self.y.write(new_y);
 
-        let lpf_out = self.lpf.process(&self.y, &mut self.z);
+        let lpf_out = self.lpf.process(new_y);
         let sample = ((self.y.get_sample(pos - dt) as i32 + lpf_out as i32) / 2) as i16;
 
         self.y.tick();
